@@ -12,10 +12,7 @@
 | `compile_api` | ✅ Operational |
 | `svg_service` | ✅ Operational |
 | `browser_preview` | ✅ Operational |
-| `tscircuit_package` | ❌ tscircuit package health check failed: Command failed: tscircuit init -y
-Failed to set up tscircuit skill: Failed to fetch https://api.github.com/repos/tscircuit/skill/contents/templates: rate limit exceeded
-Continuing with initialization...
- |
+| `tscircuit_package` | ✅ Operational |
 | `usercode_api` | ✅ Operational |
 
 <!-- END_STATUS_TABLE -->
