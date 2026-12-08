@@ -12,22 +12,7 @@
 | `compile_api` | ✅ Operational |
 | `svg_service` | ✅ Operational |
 | `browser_preview` | ✅ Operational |
-| `tscircuit_package` | ❌ tscircuit package health check failed: Command failed: tscircuit init -y
-119 | 
-120 | 		if (error instanceof Error && error.code === 'ERR_DLOPEN_FAILED') {
-121 | 			throw error;
-122 | 		}
-123 | 
-124 | 		throw new Error(
-                  ^
-error: Cannot find module @rollup/rollup-linux-x64-gnu. npm has a bug related to optional dependencies (https://github.com/npm/cli/issues/4828). Please try `npm i` again after removing both package-lock.json and node_modules directory.
-      at requireWithFriendlyError (/usr/local/lib/node_modules/tscircuit/node_modules/rollup/dist/native.js:124:13)
-      at <anonymous> (/usr/local/lib/node_modules/tscircuit/node_modules/rollup/dist/native.js:133:22)
-
-::error file=../../../../../usr/local/lib/node_modules/tscircuit/node_modules/rollup/dist/native.js,line=124,col=13,title=error: Cannot find module @rollup/rollup-linux-x64-gnu. npm has a bug related to optional dependencies (https%3A//github.com/npm/cli/issues/4828). Please try `npm i` again after removing both package-lock.json and node_modules directory.::%0A      at requireWithFriendlyError (/usr/local/lib/node_modules/tscircuit/node_modules/rollup/dist/native.js:124:13)%0A      at <anonymous> (/usr/local/lib/node_modules/tscircuit/node_modules/rollup/dist/native.js:133:22)
-
-Bun v1.4.5 (Linux x64)
- |
+| `tscircuit_package` | ✅ Operational |
 | `usercode_api` | ✅ Operational |
 
 <!-- END_STATUS_TABLE -->
