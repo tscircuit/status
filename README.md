@@ -13,7 +13,7 @@
 | `svg_service` | ✅ Operational |
 | `browser_preview` | ✅ Operational |
 | `tscircuit_package` | ✅ Operational |
-| `usercode_api` | ❌ Error: add file seveibar-rp2040-zero-0.0.18-pr5-74798a90-files/.tscircuit/cache/g___0402__-3e66cdc2bed9e2de1014c8b54be946c8.json failed with HTTP 500 Internal Server Error (content-type: text/html; charset=UTF-8, cf-ray: a674d6a89c052db6-SJC): <!DOCTYPE html>
+| `usercode_api` | ❌ Error: add file seveibar-rp2040-zero-0.0.18-pr5-74798a90-files/lib/RP2040Circuit.tsx failed with HTTP 500 Internal Server Error (content-type: text/html; charset=UTF-8, cf-ray: a674e5558e8d1e1d-LAX): <!DOCTYPE html>
 <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
 <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
 <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
@@ -50,7 +50,7 @@
                 <h1>
                     <span class="cf-error-type" data-translate="error">Error</span>
                     <span class="cf-error-code">1101</span>
-                    <small class="heading-ray-id">Ray ID: a674d6a89c052db6 &bull; 2026-12-09 14:53:17 UTC</small>
+                    <small class="heading-ray-id">Ray ID: a674e5558e8d1e1d &bull; 2026-12-09 15:03:18 UTC</small>
                 </h1>
                 <h2 class="cf-subheadline" data-translate="error_desc">Worker threw exception</h2>
             </div><!-- /.header -->
