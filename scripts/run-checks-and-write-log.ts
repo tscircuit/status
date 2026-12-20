@@ -36,17 +36,30 @@ async function runChecksAndWriteLog() {
     { name: "usercode_api", fn: checkUsercodeHealth },
   ]
 
+  const runCheckSafely = async (fn: (typeof checks)[number]["fn"]) => {
+    try {
+      return await fn()
+    } catch (err) {
+      return {
+        ok: false as const,
+        error: {
+          message: err instanceof Error ? err.message : String(err),
+        },
+      }
+    }
+  }
+
   const results: StatusCheck["checks"] = await Promise.all(
     checks.map(async (check) => {
       let attempt = 0
-      let result = await check.fn()
+      let result = await runCheckSafely(check.fn)
       attempt += 1
 
       while (!result.ok && attempt < 2) {
         console.warn(
           `${check.name} health check failed (attempt ${attempt}): ${result.error.message}. Retrying...`,
         )
-        result = await check.fn()
+        result = await runCheckSafely(check.fn)
         attempt += 1
       }
 
@@ -86,7 +99,7 @@ async function runChecksAndWriteLog() {
   twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14)
 
   const content = await Bun.file("./statuses.jsonl").text()
-  const lines = content.trim().split("\n")
+  const lines = content.trim().split("\n").filter(Boolean)
   const recentLogs = lines
     .map((line) => JSON.parse(line))
     .filter((log: StatusCheck) => new Date(log.timestamp) >= twoWeeksAgo)

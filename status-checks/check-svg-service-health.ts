@@ -15,13 +15,14 @@ export async function checkSvgImage(
     signal: AbortSignal.timeout(timeoutMs),
   })
   const svg = await response.text()
+  const contentType = (response.headers.get("content-type") ?? "").toLowerCase()
   const cacheControl = response.headers.get("cache-control") ?? ""
   if (
-    !response.headers.get("content-type")?.includes("image/svg+xml") ||
+    !contentType.includes("image/svg+xml") ||
     !/(?:^|,)\s*public\s*(?:,|$)/i.test(cacheControl) ||
     /(?:^|,)\s*no-store\s*(?:,|$)/i.test(cacheControl) ||
-    !/<svg[ >]/.test(svg) ||
-    !/<(path|rect|circle|polygon|line)[ >]/.test(svg)
+    !/<svg[\s>]/i.test(svg) ||
+    !/<(path|rect|circle|polygon|line)[\s>]/i.test(svg)
   ) {
     throw new Error("Response is not a successful rendered SVG")
   }
